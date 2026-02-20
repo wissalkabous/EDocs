@@ -1,0 +1,261 @@
+{% load static %}
+
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>À propos</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+
+        /* === COULEURS === */
+        :root {
+            --color-primary-green: #27ae60; /* Vert utilisé pour navbar et titre */
+            --color-text: #111;
+            --color-link-hover: #d62828; /* Rouge pour liens survol/actif */
+        }
+
+        /* === BODY === */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("{% static 'logo/geometric-zellige-1024x1024.webp' %}");
+            background-repeat: repeat;
+            background-size: 300px auto;
+            background-color: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === HEADER / NAVBAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background-color: #fff;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-green-bar {
+            height: 5px;
+            width: 100%;
+            background-color: var(--color-primary-green);
+        }
+
+        .logo-watiqa img { height: 40px; }
+        .logo-royaume img { height: 50px; }
+
+        .lang-button { 
+            background-color: #f0f0f0; 
+            color: var(--color-text); 
+            padding: 8px 15px; 
+            border-radius: 4px; 
+            font-weight: bold; 
+            margin-left: 25px; 
+            border: 1px solid #ccc;
+        }
+
+        .header-right { display: flex; align-items: center; }
+
+        nav {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            padding: 0 50px;
+        }
+
+        .nav-item {
+            position: relative; 
+            margin: 0 10px; 
+            display: inline-block;
+        }
+
+        /* Liens NAVBAR */
+        .nav-item > a {
+            color: var(--color-text);
+            font-size: 16px;
+            padding: 5px 0;
+            font-weight: 500;
+            text-transform: uppercase;
+            display: block;
+            text-decoration: none; /* ENLEVER SOULIGNEMENT */
+        }
+
+        /* Bouton actif */
+        .nav-item > a.active {
+            color: var(--color-link-hover);
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        /* Survol */
+        .nav-item > a:hover {
+            color: var(--color-link-hover);
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background-color: #f9f9f9;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 20;
+            padding: 10px 0;
+            border-radius: 4px;
+        }
+
+        .dropdown-menu a {
+            color: #111;
+            padding: 10px 15px;
+            display: block;
+            text-align: left;
+            font-size: 15px;
+            transition: background-color 0.2s;
+            text-decoration: none; /* ENLEVER SOULIGNEMENT */
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #e0e0e0; 
+            color: #111;
+        }
+
+        .nav-item:hover .dropdown-menu { display: block; }
+
+        /* === PAGE HERO === */
+        .page-hero {
+            text-align: center;
+            margin: 30px 20px;
+        }
+
+        .page-hero h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--color-primary-green); /* TITRE VERT */
+        }
+
+        /* === INFO FOOTER (PARAGRAPHE) === */
+        .info-footer {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 40px; /* PLUS D’ESPACE */
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(6px);
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+            font-size: 16px;     /* Texte un peu plus grand */
+            line-height: 1.9;     /* ESPACE ENTRE LIGNES */
+            color: #222;
+        }
+
+        .info-footer strong {
+            color: var(--color-primary-green);
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background-color: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            color: #555;
+            text-align: center;
+            padding: 18px 0;
+            font-size: 12px;
+            width: 100%;
+            border-top: 1px solid #ddd;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo-watiqa">
+        <img src="{% static 'logo/logo-watiqa.png' %}" alt="WATIQA Logo">
+    </a>
+
+    <nav>
+        <div class="nav-item">
+            <a href="{% url 'home' %}">Accueil</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="#" class="active">Documents civils</a>
+            <div class="dropdown-menu">
+                <a href="{% url 'acte_naissance' %}">Acte de naissance</a>
+                <a href="{% url 'acte_mariage' %}">Acte de mariage</a>
+            </div>
+        </div>
+
+        <div class="nav-item">
+                <a href="{% url 'profile' %}">Profile</a>
+                
+            </div>
+
+        <div class="nav-item">
+            <a href="#">Documents de voyage</a>
+            <div class="dropdown-menu">
+                <a href="{% url 'passeport' %}">Passeport</a>
+                <a href="{% url 'visa' %}">Visa Maroc</a>
+            </div>
+        </div>
+
+        <div class="nav-item">
+                <a href="{% url 'demande' %}">Suivre ma demande</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="{% url 'propos' %}">À propos</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="#">F.A.Q</a>
+        </div>
+    </nav>
+
+    <div class="header-right">
+        <a href="#" class="lang-button">النسخة العربية</a>
+        <a href="#" class="logo-royaume">
+            <img src="{% static 'logo/logo-royaume2.png' %}" alt="Royaume du Maroc Logo">
+        </a>
+    </div>
+</header>
+
+<div class="header-green-bar"></div>
+
+<section class="page-hero">
+    <h1>À propos</h1>
+</section>
+
+<div class="info-footer">
+    <p>
+        La modernisation des démarches administratives au Maroc s’intensifie grâce à l’application 
+        <strong>e-Docs</strong>, un projet conçu dans le but de maîtriser l’utilisation du 
+        <strong>serveur RPC</strong> pour le traitement des demandes administratives.
+        Cette plateforme innovante permet aux citoyens de gérer leurs demandes de documents officiels en ligne 
+        de manière sécurisée et rapide. Grâce à l’architecture RPC performante, toutes les communications entre 
+        l’application et les services de l’état civil sont <strong>fiables</strong> et 
+        <strong>instantanées</strong>, garantissant un traitement efficace et centralisé des demandes. 
+        e-Docs offre ainsi un accès simplifié aux documents administratifs tout en assurant 
+        <strong>la confidentialité</strong> et <strong>la sécurité</strong> des données personnelles des utilisateurs.
+    </p>
+</div>
+
+<footer>
+    &copy; 2025 WATIQA — Tous droits réservés
+</footer>
+
+</body>
+</html>

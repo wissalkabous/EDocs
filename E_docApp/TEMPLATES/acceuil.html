@@ -1,0 +1,353 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accueil - WATIQA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* 1. CORRECTION MAJEURE: Modèle de boîte universel */
+        * {
+            box-sizing: border-box; /* Ajouté pour la cohérence */
+        }
+
+        /* --- Styles Généraux et Couleurs --- */
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #ffffff; 
+            color: #111; 
+            /* Ajouté pour éviter le zoom/scroll horizontal sur mobile */
+            overflow-x: hidden; 
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        :root {
+            /* Mise à jour des couleurs pour correspondre aux pages Login/Signup */
+            --color-primary-green: #27ae60; /* Vert utilisé pour le bandeau et parfois les boutons */
+            --color-link-hover: #d62828; /* Rouge pour les liens survolés/actifs */
+            --color-text: #111;
+        }
+
+        /* --------------------------------- */
+        /* --- Header / Barre de Navigation (Blanc) --- */
+        /* --------------------------------- */
+        header { 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center; 
+            padding: 10px 40px; 
+            background-color: #fff; 
+            position: relative; 
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+        
+        /* BANDE VERTE SOUS LE HEADER */
+        .header-green-bar {
+            height: 5px;
+            width: 100%;
+            background-color: var(--color-primary-green); /* Utilise le nouveau Vert Primaire */
+        }
+
+        .header-right { display: flex; align-items: center; }
+
+        .logo-watiqa img { height: 40px; }
+        .logo-royaume img { height: 50px; }
+        
+        /* Style du Bouton Logout pour la cohérence */
+        #logoutBtn {
+            background-color: #f0f0f0; 
+            color: var(--color-text); 
+            padding: 8px 15px; 
+            border-radius: 4px; 
+            font-weight: bold; 
+            margin-left: 25px; 
+            border: 1px solid #ccc;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #logoutBtn:hover {
+            background-color: #e0e0e0;
+        }
+
+
+        /* --------------------------- */
+        /* Styles de Navigation Centrée (Liens Noirs, Hover Rouge) */
+        /* --------------------------- */
+        nav { 
+            flex-grow: 1; 
+            display: flex;
+            justify-content: center; 
+            padding: 0 50px; /* Ajusté à 50px pour correspondre à la page Login */
+        }
+        .nav-item {
+            position: relative; 
+            margin: 0 10px; 
+            display: inline-block;
+        }
+
+        /* Style du lien principal (maintenant NOIR) */
+        .nav-item > a { 
+            color: var(--color-text); /* NOIR */
+            font-size: 16px; 
+            padding: 5px 0; 
+            position: relative; 
+            display: block; 
+            font-weight: 500;
+            text-transform: uppercase;
+            text-decoration: none; /* Assuré */
+        }
+        /* Style du lien ACTIF/SURVOLÉ (Rouge avec bordure) */
+        .nav-item > a:hover, .nav-item > a.active { 
+            color: var(--color-link-hover); /* ROUGE au survol/actif */
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        /* Le sous-menu (dropdown) */
+        .dropdown-menu {
+            display: none; 
+            position: absolute;
+            top: 100%; 
+            left: 0;
+            min-width: 220px;
+            background-color: #f9f9f9; 
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 20;
+            padding: 10px 0;
+            border-radius: 4px;
+            text-transform: none;
+        }
+        
+        .dropdown-menu a {
+            color: var(--color-text); 
+            padding: 10px 15px;
+            display: block;
+            text-align: left;
+            font-size: 15px;
+            transition: background-color 0.2s;
+            border-bottom: none !important; 
+            text-decoration: none; /* Assuré */
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: #e0e0e0; 
+            color: var(--color-text);
+        }
+
+        .nav-item:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* --- Hero Section / Bannière --- */
+        /* ... Styles inchangés pour le Hero et le reste de la page ... */
+        .hero { 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 180px 20px 100px;
+            text-align: center;
+            color: white;
+            min-height: 400px;
+            position: relative;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        /* DÉFINITION DES IMAGES DE FOND SPÉCIFIQUES */
+        /* Utilisation du Vert Primaire pour le bouton principal de la section Hero */
+        .buttons .primary { background-color: var(--color-primary-green); color: white; }
+        .buttons .primary:hover { background-color: #229954; } /* Vert légèrement plus foncé */
+
+        .hero.hero-1 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url("{% static 'logo/visu-hero1.jpg' %}");
+        }
+        .hero.hero-2 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url("{% static 'logo/visu-hero2.jpg' %}");
+        }
+        .hero.hero-3 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url("{% static 'logo/visu-hero3.jpg' %}");
+        }
+        .hero { background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url("{% static 'logo/visu-hero1.jpg' %}"); }
+
+
+        .hero h1 { font-size: 30px; margin-bottom: 25px; font-weight: 500; }
+        .hero p { font-size: 16px; margin-bottom: 30px; }
+
+        .buttons a { display: inline-flex; align-items: center; margin: 0 10px; padding: 14px 28px; border-radius: 5px; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 14px; transition: background-color 0.3s; }
+        
+        .buttons .secondary { background-color: transparent; border: 2px solid #fff; color: #fff; }
+        .buttons .secondary:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .buttons .primary i { margin-right: 8px; font-size: 16px; }
+        .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); color: white; font-size: 30px; cursor: pointer; padding: 10px; user-select: none; opacity: 0.7; }
+        .arrow-left { left: 20px; }
+        .arrow-right { right: 20px; }
+        .slider-dots { position: absolute; bottom: 20px; width: 100%; text-align: center; }
+        .dot { height: 10px; width: 10px; margin: 0 5px; background-color: rgba(255, 255, 255, 0.5); border-radius: 50%; display: inline-block; cursor: pointer; }
+        .dot.active { background-color: #fff; }
+
+        .how-it-works { padding: 60px 20px; text-align: center; }
+        .how-it-works h2 { font-size: 28px; color: #111; margin-bottom: 50px; position: relative; display: inline-block; }
+        /* La ligne rouge pour le titre de section (Rouge pour la cohérence) */
+        .how-it-works h2::after { content: ''; display: block; width: 50%; height: 3px; background-color: var(--color-link-hover); margin: 8px auto 0; border-radius: 2px; }
+        .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        .step-card { width: 200px; text-align: center; }
+        .step-icon { font-size: 40px; color: var(--color-link-hover); border: 2px solid #e0e0e0; border-radius: 50%; padding: 20px; display: inline-block; margin-bottom: 15px; }
+        .step-card h3 { font-size: 16px; font-weight: bold; margin: 0 0 5px 0; color: #111; }
+        .step-card p { font-size: 14px; color: #666; }
+        footer { background-color: #f5f5f5; color: #888; text-align: center; padding: 20px; font-size: 12px; }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            nav { padding: 0 5px; }
+            .nav-item { margin: 0 8px; }
+        }
+        @media (max-width: 768px) {
+            header { padding: 10px 15px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo-watiqa">
+            <img src="{% static 'logo/logo-watiqa.png' %}" alt="WATIQA Logo">
+        </a>
+        
+        <nav>
+            <div class="nav-item">
+                <a href="{% url 'home' %}" class="active">Accueil</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="#">documents civils</a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'acte_naissance' %}">Acte de naissance</a>
+                    <a href="{% url 'acte_mariage' %}">Acte de mariage</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'profile' %}">Profile</a>
+                
+            </div>
+
+            <div class="nav-item">
+                <a href="#">documents de voyage</a>
+                <div class="dropdown-menu">
+                   <a href="{% url 'passeport' %}">Passeport</a>
+                    <a href="{% url 'visa' %}">Visa Maroc</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'demande' %}">Suivre ma demande</a>
+            </div>
+            <div class="nav-item">
+                <a href="{% url 'propos' %}">À propos</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">F.A.Q</a>
+            </div>
+        </nav>
+        
+        <div class="header-right">
+            <button id="logoutBtn">Déconnexion</button> 
+            <a href="#" class="logo-royaume" style="margin-left: 15px;">
+                <img src="{% static 'logo/logo-royaume2.png' %}" alt="Royaume du Maroc Logo">
+            </a>
+        </div>
+    </header>
+
+    <div class="header-green-bar"></div>
+
+    <section class="hero hero-1" id="hero-slider"> 
+        <div class="nav-arrow arrow-left" onclick="changeSlide(-1)"> <i class="fas fa-chevron-left"></i> </div>
+        <div class="nav-arrow arrow-right" onclick="changeSlide(1)"> <i class="fas fa-chevron-right"></i> </div>
+
+        <p style="text-transform: uppercase; font-size: 14px; margin-bottom: 10px;">Attestation d'Immatriculation</p>
+        <h1>Consulaire, pour les marocains résidents à l'étranger</h1>
+        
+        <div class="buttons">
+            <a href="#" class="primary">
+                <i class="fas fa-shopping-basket"></i> Attestation d'Immatriculation Consulaire
+            </a>
+            <a href="{% url 'propos' %}" class="secondary">
+                En savoir plus
+            </a>
+        </div>
+
+        <div class="slider-dots" id="slider-dots">
+            <span class="dot active" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>Comment ça marche</h2>
+        
+        <div class="steps">
+            <div class="step-card">
+                <div class="step-icon"><i class="fas fa-clipboard-list"></i></div><a href="#"><h3>Créer une demande</h3></a> 
+                <p>Créer votre demande.</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-icon"><i class="fas fa-mobile-alt"></i></div> <a href="#"><h3>Payer les frais d'envoi</h3></a>
+                <p>Payer les frais de la commande en toute sécurité avec une carte de paiement.</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-icon"><i class="fas fa-laptop-code"></i></div> <a href="#"><h3>Suivre la commande</h3></a>
+                <p>Suivre l'état d'avancement de la commande pas à pas.</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-icon"><i class="fas fa-home"></i></div> <a href="#"><h3>Recevoir les documents</h3></a>
+                <p>Recevoir les documents par voie postale.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 WATIQA — Tous droits réservés
+    </footer>
+
+    <script>
+        // Vous aurez besoin d'un script ici pour gérer le slider (changeSlide, etc.)
+        // Exemple simple :
+        let currentSlide = 1;
+        const totalSlides = 3;
+        const slider = document.getElementById('hero-slider');
+        const dots = document.querySelectorAll('.dot');
+        const slideClasses = ['hero-1', 'hero-2', 'hero-3'];
+
+        function updateSlider() {
+            slider.className = 'hero ' + slideClasses[currentSlide - 1];
+            dots.forEach(dot => dot.classList.remove('active'));
+            document.querySelector(`.dot[data-index="${currentSlide}"]`).classList.add('active');
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            if (currentSlide > totalSlides) currentSlide = 1;
+            if (currentSlide < 1) currentSlide = totalSlides;
+            updateSlider();
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                currentSlide = parseInt(this.getAttribute('data-index'));
+                updateSlider();
+            });
+        });
+        
+        // Simuler un changement de diapositive automatique (toutes les 7 secondes)
+        // setInterval(() => changeSlide(1), 7000);
+    </script>
+</body>
+</html>

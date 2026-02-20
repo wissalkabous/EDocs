@@ -1,0 +1,546 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vérificateur de Visa - WATIQA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-mapael/2.2.0/css/mapael.min.css"/>
+
+    <style>
+        /* === VARIABLES === */
+        :root {
+            --color-primary-green: #27ae60;
+            --color-primary-dark: #1e8449;
+            --color-text: #111;
+            --color-link-hover: #d62828;
+            --color-card-bg: #ffffff;
+            --color-gray-light: #f8f9fa;
+            --color-gray-medium: #e9ecef;
+            --color-border: #dee2e6;
+        }
+
+        /* === BODY === */
+        body { 
+            margin: 0; 
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--color-text);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+        
+        /* === HEADER / NAVBAR === */
+        header { 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center; 
+            padding: 10px 40px; 
+            background-color: #fff;
+            position: relative; 
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .header-green-bar {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--color-primary-green) 0%, #2ecc71 100%);
+        }
+
+        .header-right { display: flex; align-items: center; }
+
+        .logo-watiqa img { height: 40px; }
+        .logo-royaume img { height: 50px; }
+        
+        .lang-button { 
+            background-color: #f0f0f0;
+            color: var(--color-text); 
+            padding: 8px 15px; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            margin-left: 25px; 
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .lang-button:hover {
+            background-color: var(--color-primary-green);
+            color: white;
+            border-color: var(--color-primary-green);
+        }
+
+        nav { 
+            flex-grow: 1; 
+            display: flex;
+            justify-content: center; 
+            padding: 0 50px; 
+        }
+
+        .nav-item {
+            position: relative; 
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        .nav-item > a { 
+            color: var(--color-text);
+            font-size: 15px; 
+            padding: 5px 0; 
+            position: relative; 
+            display: block; 
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item > a:hover, 
+        .nav-item > a.active { 
+            color: var(--color-link-hover);
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        .dropdown-menu {
+            display: none; 
+            position: absolute; 
+            top: 100%; 
+            left: 0;
+            min-width: 200px; 
+            background-color: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 20; 
+            padding: 10px 0; 
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .dropdown-menu a {
+            color: #111; 
+            padding: 12px 20px; 
+            display: block; 
+            text-align: left;
+            font-size: 14px; 
+            transition: all 0.2s;
+            border-bottom: none !important;
+        }
+
+        .dropdown-menu a:hover { 
+            background-color: var(--color-gray-light);
+            color: var(--color-primary-green);
+            padding-left: 25px;
+        }
+
+        .nav-item:hover .dropdown-menu { display: block; }
+
+        /* === VISA MAP WRAPPER === */
+        #visa-map-wrap {
+            width: 100%; 
+            max-width: 1200px; 
+            margin: 40px auto; 
+            background: var(--color-card-bg);
+            border-radius: 16px; 
+            padding: 40px; 
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08); 
+            min-height: 550px;
+            transition: all 0.3s ease;
+        }
+
+        #visa-map-wrap:hover {
+            box-shadow: 0 8px 35px rgba(0,0,0,0.12);
+        }
+
+        /* === MAP HEADER === */
+        .map-header {
+            text-align: center; 
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--color-gray-medium);
+        }
+
+        .map-header h2 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-text);
+            background: linear-gradient(135deg, var(--color-primary-green) 0%, #2ecc71 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .map-header p {
+            margin: 10px 0 0 0; 
+            color: #555;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        /* === MAP CONTAINER === */
+        .mapcontainer { 
+            position: relative; 
+            width: 100%; 
+            height: 500px;
+            background: var(--color-gray-light);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        /* === LEGEND === */
+        .visa-legend {
+            display: flex; 
+            gap: 30px; 
+            justify-content: center; 
+            align-items: center;
+            margin-top: 30px; 
+            padding: 20px;
+            background: var(--color-gray-light);
+            border-radius: 10px;
+            font-size: 15px; 
+            font-weight: 500;
+        }
+
+        .legend-item { 
+            display: flex; 
+            gap: 10px; 
+            align-items: center;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .legend-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .legend-color {
+            width: 20px; 
+            height: 20px; 
+            border-radius: 4px; 
+            display: inline-block; 
+            border: 2px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* === MAPAEL STYLES === */
+        .map svg { 
+            width: 100% !important; 
+            height: 100% !important; 
+        }
+
+        /* === FOOTER === */
+        footer { 
+            margin-top: auto;
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            color: #555;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 13px;
+            width: 100%;
+            border-top: 1px solid var(--color-border);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            #visa-map-wrap {
+                padding: 30px;
+                margin: 30px 20px;
+            }
+
+            .mapcontainer {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 20px;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            #visa-map-wrap {
+                padding: 20px;
+                margin: 20px 10px;
+            }
+
+            .map-header h2 {
+                font-size: 24px;
+            }
+
+            .map-header p {
+                font-size: 14px;
+            }
+
+            .visa-legend {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .mapcontainer {
+                height: 350px;
+                padding: 10px;
+            }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #visa-map-wrap {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo-watiqa">
+            <img src="{% static 'logo/logo-watiqa.png' %}" alt="WATIQA Logo">
+        </a>
+        
+        <nav>
+            <div class="nav-item">
+                <a href="{% url 'home' %}">Accueil</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="#">documents civils</a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'acte_naissance' %}">Acte de naissance</a>
+                    <a href="{% url 'acte_mariage' %}">Acte de mariage</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'profile' %}">Profile</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="#" class="active">documents de voyage</a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'passeport' %}">Passeport</a>
+                    <a href="{% url 'visa' %}" class="active">Visa Maroc</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'demande' %}">Suivre ma demande</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'propos' %}">À propos</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="#">F.A.Q</a>
+            </div>
+        </nav>
+        
+        <div class="header-right">
+            <a href="#" class="lang-button">النسخة العربية</a>
+            <a href="#" class="logo-royaume">
+                <img src="{% static 'logo/logo-royaume2.png' %}" alt="Royaume du Maroc Logo">
+            </a>
+        </div>
+    </header>
+
+    <div class="header-green-bar"></div>
+
+    <div id="visa-map-wrap" aria-label="Carte des visas interactive">
+        <div class="map-header">
+            <h2><i class="fas fa-globe-africa"></i> Carte des Exigences de Visa</h2>
+            <p>
+                <strong>Passeport Marocain</strong> : exigences de visa par pays. 
+                <em>Passez la souris sur un pays pour voir son statut.</em>
+            </p>
+        </div>
+        
+        <div class="mapcontainer">
+            <div class="map" id="visa-map"></div>
+            <div class="areaTip"></div> 
+        </div> 
+
+        <div class="visa-legend" role="list" aria-label="Légende des couleurs">
+            <div class="legend-item">
+                <span class="legend-color" style="background:#27ae60"></span>
+                <strong>Couleur au survol (Vert)</strong> : Sans visa
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background:#c0392b"></span>
+                <strong>Couleur au survol (Rouge)</strong> : Visa requis
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 WATIQA — Tous droits réservés
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.3.0/raphael.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-mapael/2.2.0/js/jquery.mapael.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-mapael/2.2.0/js/maps/world_countries.min.js"></script>
+
+    <script>
+    const VISA_REQUIRED_COLOR = '#c0392b';
+    const VISA_FREE_COLOR = '#27ae60';
+    const DEFAULT_COLOR = '#f0f0f0'; 
+    const HOVER_REQUIRED_COLOR = VISA_REQUIRED_COLOR;
+    const HOVER_FREE_COLOR = VISA_FREE_COLOR;
+    const HOVER_NEUTRAL_COLOR = '#ccc';
+    const officialMoroccoVisaSite = "https://www.service-public.ma/"; 
+
+    const freeVisaDataTemplate = {
+        value: 2, 
+        attrs: { fill: DEFAULT_COLOR, stroke: "#FFF", "stroke-width": 0.5 },
+        attrsHover: { fill: HOVER_FREE_COLOR, "stroke-width": 1.5 } 
+    };
+
+    const requiredVisaDataTemplate = {
+        value: 1, 
+        attrs: { fill: DEFAULT_COLOR, stroke: "#FFF", "stroke-width": 0.5 },
+        attrsHover: { fill: HOVER_REQUIRED_COLOR, "stroke-width": 1.5 } 
+    };
+
+    const visaData = {
+        "MA": { ...freeVisaDataTemplate, href: officialMoroccoVisaSite, tooltip: "Maroc - Votre pays (Sans visa)" }, 
+        "EH": { ...freeVisaDataTemplate, href: officialMoroccoVisaSite, tooltip: "Sahara Occidental (Sans visa)" },
+
+        "FR": { ...requiredVisaDataTemplate, href: "https://france-visas.gouv.fr/", tooltip: "France - Visa Schengen requis" },
+        "ES": { ...requiredVisaDataTemplate, href: "https://www.exteriores.gob.es/", tooltip: "Espagne - Visa Schengen requis" },
+        "DE": { ...requiredVisaDataTemplate, href: "https://www.auswaertiges-amt.de/", tooltip: "Allemagne - Visa Schengen requis" },
+        "IT": { ...requiredVisaDataTemplate, href: "https://vistoperitalia.esteri.it/", tooltip: "Italie - Visa Schengen requis" },
+        "GB": { ...requiredVisaDataTemplate, href: "https://www.gov.uk/apply-to-come-to-the-uk", tooltip: "Royaume-Uni - Visa requis" },
+        "IE": { ...requiredVisaDataTemplate, href: "https://www.irishimmigration.ie/", tooltip: "Irlande - Visa requis" },
+        "PT": { ...requiredVisaDataTemplate, href: "https://vistos.mne.gov.pt/", tooltip: "Portugal - Visa Schengen requis" },
+        "CH": { ...requiredVisaDataTemplate, href: "https://www.sem.admin.ch/", tooltip: "Suisse - Visa Schengen requis" },
+        "NL": { ...requiredVisaDataTemplate, href: "https://www.netherlandsworldwide.nl/", tooltip: "Pays-Bas - Visa Schengen requis" },
+        "BE": { ...requiredVisaDataTemplate, href: "https://diplomatie.belgium.be/", tooltip: "Belgique - Visa Schengen requis" },
+        "LU": { ...requiredVisaDataTemplate, href: "https://luxembourg.public.lu/", tooltip: "Luxembourg - Visa Schengen requis" },
+        "AT": { ...requiredVisaDataTemplate, href: "https://www.bmeia.gv.at/en/", tooltip: "Autriche - Visa Schengen requis" },
+        "SE": { ...requiredVisaDataTemplate, href: "https://www.migrationsverket.se/", tooltip: "Suède - Visa Schengen requis" },
+        "NO": { ...requiredVisaDataTemplate, href: "https://www.udi.no/", tooltip: "Norvège - Visa Schengen requis" },
+        "DK": { ...requiredVisaDataTemplate, href: "https://um.dk/en", tooltip: "Danemark - Visa Schengen requis" },
+        "FI": { ...requiredVisaDataTemplate, href: "https://um.fi/visas-and-residence-permits", tooltip: "Finlande - Visa Schengen requis" },
+        "GR": { ...requiredVisaDataTemplate, href: "https://www.mfa.gr/en/", tooltip: "Grèce - Visa Schengen requis" },
+        "PL": { ...requiredVisaDataTemplate, href: "https://www.gov.pl/web/diplomacy/visas", tooltip: "Pologne - Visa Schengen requis" },
+        "CZ": { ...requiredVisaDataTemplate, href: "https://www.mzv.cz/jnp/en/consular_information/visa/", tooltip: "République Tchèque - Visa Schengen requis" },
+        "HU": { ...requiredVisaDataTemplate, href: "https://konzuliszolgalat.kormany.hu/", tooltip: "Hongrie - Visa Schengen requis" },
+        
+        "TR": { ...freeVisaDataTemplate, href: "https://www.evisa.gov.tr/fr/", tooltip: "Turquie - E-Visa (Sans visa)" }, 
+        
+        "DZ": { ...freeVisaDataTemplate, href: "https://www.mae.gov.dz/", tooltip: "Algérie - Sans visa (90 jours)" },
+        "TN": { ...freeVisaDataTemplate, href: "http://www.diplomatie.gov.tn/", tooltip: "Tunisie - Sans visa (90 jours)" },
+        "SN": { ...freeVisaDataTemplate, href: "https://www.gouv.sn/", tooltip: "Sénégal - Sans visa (90 jours)" },
+        "CI": { ...freeVisaDataTemplate, href: "https://snedai.ci/e-visa/", tooltip: "Côte d'Ivoire - Sans visa (90 jours)" },
+        "ML": { ...freeVisaDataTemplate, href: "https://www.maliembassy.us/", tooltip: "Mali - Sans visa (90 jours)" },
+        "GA": { ...freeVisaDataTemplate, href: "https://www.online-e-visa.com/gabon/", tooltip: "Gabon - e-Visa ou Visa à l'arrivée" },
+        "NE": { ...freeVisaDataTemplate, href: "#", tooltip: "Niger - Sans visa (90 jours)" },
+        "BF": { ...freeVisaDataTemplate, href: "#", tooltip: "Burkina Faso - Sans visa (90 jours)" },
+        "GM": { ...freeVisaDataTemplate, href: "#", tooltip: "Gambie - Sans visa (90 jours)" },
+        "MR": { ...freeVisaDataTemplate, href: "#", tooltip: "Mauritanie - Visa à l'arrivée" },
+        "CG": { ...freeVisaDataTemplate, href: "#", tooltip: "Congo (Brazzaville) - Sans visa (90 jours)" },
+        "TG": { ...freeVisaDataTemplate, href: "#", tooltip: "Togo - Visa à l'arrivée" },
+        "BJ": { ...freeVisaDataTemplate, href: "#", tooltip: "Bénin - Visa à l'arrivée/e-Visa" },
+        
+        "EG": { ...requiredVisaDataTemplate, href: "https://www.visa2egypt.gov.eg/", tooltip: "Égypte - Visa requis" },
+        "ZA": { ...requiredVisaDataTemplate, href: "http://www.dha.gov.za/", tooltip: "Afrique du Sud - Visa requis" },
+        "NG": { ...requiredVisaDataTemplate, href: "https://portal.immigration.gov.ng/", tooltip: "Nigéria - Visa requis" },
+        "KE": { ...requiredVisaDataTemplate, href: "https://evisa.go.ke/", tooltip: "Kenya - Visa requis (e-Visa)" },
+
+        "US": { ...requiredVisaDataTemplate, href: "https://travel.state.gov/content/travel/en/us-visas.html", tooltip: "États-Unis - Visa requis" },
+        "CA": { ...requiredVisaDataTemplate, href: "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit.html", tooltip: "Canada - Visa requis" },
+        "JP": { ...requiredVisaDataTemplate, href: "https://www.mofa.go.jp/j_info/visit/visa/index.html", tooltip: "Japon - Visa requis" },
+        "AU": { ...requiredVisaDataTemplate, href: "https://immi.homeaffairs.gov.au/", tooltip: "Australie - Visa requis" },
+        "BR": { ...freeVisaDataTemplate, href: "https://www.gov.br/mre/pt-br", tooltip: "Brésil - Sans visa (90 jours)" },
+        "ID": { ...freeVisaDataTemplate, href: "https://www.imigrasi.go.id/", tooltip: "Indonésie - Sans visa" },
+        "KR": { ...freeVisaDataTemplate, href: "https://www.visa.go.kr/", tooltip: "Corée du Sud - Sans visa (30 jours)" },
+        "CL": { ...freeVisaDataTemplate, href: "#", tooltip: "Chili - Sans visa (90 jours)" },
+        "PE": { ...freeVisaDataTemplate, href: "#", tooltip: "Pérou - Sans visa (183 jours)" },
+        "EC": { ...freeVisaDataTemplate, href: "#", tooltip: "Équateur - Sans visa (90 jours)" },
+        "MX": { ...requiredVisaDataTemplate, href: "https://www.inm.gob.mx/", tooltip: "Mexique - Visa requis" }, 
+    };
+
+    $(document).ready(function(){
+        const mapOptions = {
+            map: {
+                name: "world_countries", 
+                defaultArea: {
+                    attrs: { fill: DEFAULT_COLOR, stroke: "#FFF", "stroke-width": 0.5 },
+                    attrsHover: { fill: HOVER_NEUTRAL_COLOR, "fill-opacity": 1 }, 
+                    
+                    eventHandlers: {
+                        click: function(e, id, mapElem, text, desc) {
+                            if(visaData[id] && visaData[id].href) {
+                                window.open(visaData[id].href, '_blank'); 
+                            } else {
+                                console.log("Lien officiel manquant pour : " + (mapElem.label || id) + ". Statut : Non listé / Neutre.");
+                            }
+                        }
+                    }
+                }
+            },
+            
+            areas: visaData, 
+            
+            plots: {
+                value: {
+                    slices: [
+                        { min: 1, max: 1, attrs: { fill: DEFAULT_COLOR } }, 
+                        { min: 2, max: 2, attrs: { fill: DEFAULT_COLOR } }
+                    ]
+                }
+            },
+
+            defaultArea: {
+                value: 0, 
+                tooltip: {
+                    content: function(data) {
+                        const countryName = data.coords.name;
+                        const statusText = visaData[data.id] 
+                            ? visaData[data.id].tooltip 
+                            : countryName + " - **Non listé / Neutre**";
+                        return statusText;
+                    }
+                }
+            }
+        };
+
+        const $map = $(".mapcontainer");
+        
+        if (typeof $map.mapael === 'undefined') {
+             $('#visa-map-wrap').html('<p style="text-align:center; color:red; font-weight:bold; padding:20px;">Erreur critique : Les dépendances Mapael n\'ont pas pu être chargées. (Vérifiez F12)</p>');
+             return;
+        }
+
+        $map.mapael(mapOptions);
+    });
+    </script>
+</body>
+</html>

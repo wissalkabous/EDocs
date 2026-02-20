@@ -1,0 +1,760 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inscription - Watiqa</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box; 
+        }
+
+        :root {
+            --color-primary-green: #27ae60; 
+            --color-text: #111;
+            --color-link-hover: #d62828; 
+            --color-error: #e74c3c;
+            --color-success: #2ecc71;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("{% static 'logo/geometric-zellige-1024x1024.webp' %}");
+            background-repeat: repeat;
+            background-size: 300px auto;
+            background-color: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden; 
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background-color: #fff;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-green-bar {
+            height: 5px;
+            width: 100%;
+            background-color: var(--color-primary-green);
+        }
+
+        .logo-watiqa img { 
+            height: 40px; 
+        }
+        
+        .logo-royaume img { 
+            height: 50px; 
+        }
+
+        .lang-button { 
+            background-color: #f0f0f0; 
+            color: var(--color-text); 
+            padding: 8px 15px; 
+            border-radius: 4px; 
+            font-weight: bold; 
+            margin-left: 25px; 
+            border: 1px solid #ccc;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .lang-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .header-right { 
+            display: flex; 
+            align-items: center; 
+        }
+
+        .form-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 20px;
+            flex-grow: 1;
+        }
+
+        .auth-form-container {
+            width: 90%;
+            max-width: 500px;
+            padding: 30px 40px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+            border-top: 5px solid var(--color-primary-green);
+            margin-top: 20px;
+        }
+
+        .form-title {
+            color: var(--color-primary-green);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-error {
+            background-color: #fef0f0;
+            color: var(--color-error);
+            border: 1px solid var(--color-error);
+        }
+
+        .alert-success {
+            background-color: #f0fef5;
+            color: var(--color-success);
+            border: 1px solid var(--color-success);
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--color-text);
+            font-size: 15px;
+        }
+
+        .input-group input:not([type="submit"]):not([type="file"]),
+        .input-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: var(--color-primary-green);
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.3);
+            outline: none;
+        }
+
+        .input-group input.error,
+        .input-group textarea.error {
+            border-color: var(--color-error);
+        }
+
+        .input-group .error-message {
+            color: var(--color-error);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-group .error-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--color-primary-green);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            position: relative;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #229954; 
+        }
+
+        .submit-btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .submit-btn .loader {
+            display: none;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        .submit-btn.loading .loader {
+            display: block;
+        }
+
+        .submit-btn.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .form-footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .form-footer-link a {
+            color: var(--color-link-hover);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-footer-link a:hover {
+            text-decoration: underline;
+        }
+
+        .input-icon-group {
+            position: relative;
+        }
+        
+        .input-icon-group input:not([type="file"]) {
+            padding-left: 40px !important;
+        }
+        
+        .input-icon-group i:not(.profile-icon) {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .profile-image-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .profile-image-group:hover {
+            border-color: var(--color-primary-green);
+        }
+
+        .profile-image-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid var(--color-primary-green);
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .profile-image-preview:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-image-preview .profile-icon {
+            font-size: 40px;
+            color: #999;
+        }
+
+        .profile-image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .file-input-container {
+            flex-grow: 1;
+        }
+
+        .custom-file-input {
+            display: none;
+        }
+
+        .custom-file-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-primary-green);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .custom-file-label:hover {
+            background-color: #229954;
+        }
+
+        .file-name {
+            display: block;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: auto;
+            background-color: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            color: #555;
+            text-align: center;
+            padding: 18px 0;
+            font-size: 12px;
+            width: 100%;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+            }
+
+            .logo-watiqa img {
+                height: 35px;
+            }
+
+            .logo-royaume img {
+                height: 40px;
+            }
+
+            .lang-button {
+                margin-left: 10px;
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            .auth-form-container {
+                padding: 20px 25px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+
+            .profile-image-group {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-image-preview {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-wrapper {
+                padding: 20px 10px;
+            }
+
+            .auth-form-container {
+                padding: 20px 15px;
+            }
+
+            .submit-btn {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <a href="{% url 'home' %}" class="logo-watiqa">
+        <img src="{% static 'logo/logo-watiqa.png' %}" alt="WATIQA Logo">
+    </a>
+
+    <div class="header-right">
+        <a href="#" class="lang-button">النسخة العربية</a>
+        <a href="#" class="logo-royaume">
+            <img src="{% static 'logo/logo-royaume2.png' %}" alt="Royaume du Maroc Logo">
+        </a>
+    </div>
+</header>
+
+<div class="header-green-bar"></div>
+
+<main class="form-wrapper">
+    <div class="auth-form-container">
+        <h2 class="form-title"><i class="fas fa-user-plus"></i> Créer votre Compte</h2>
+        
+        <div id="alertBox" class="alert"></div>
+        
+        <form id="signupForm" enctype="multipart/form-data">
+            
+            <!-- Photo de profil -->
+            <div class="profile-image-group">
+                <div class="profile-image-preview" id="imagePreviewContainer">
+                    <i class="fas fa-user profile-icon" id="defaultIcon"></i>
+                </div>
+                <div class="file-input-container">
+                    <label for="image">Photo de Profil (optionnelle)</label>
+                    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/jpg,image/webp" class="custom-file-input">
+                    <label for="image" class="custom-file-label">
+                        <i class="fas fa-upload"></i> Choisir une photo
+                    </label>
+                    <span class="file-name" id="fileName">Aucun fichier sélectionné</span>
+                </div>
+            </div>
+            
+            <!-- Nom -->
+            <div class="input-group">
+                <label for="nom">Nom <span style="color: red;">*</span></label>
+                <div class="input-icon-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="nom" name="nom" required placeholder="Votre nom" maxlength="100">
+                </div>
+                <span class="error-message" id="nomError"></span>
+            </div>
+            
+            <!-- Prénom -->
+            <div class="input-group">
+                <label for="prenom">Prénom</label>
+                <div class="input-icon-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" maxlength="100">
+                </div>
+            </div>
+            
+            <!-- CIN -->
+            <div class="input-group">
+                <label for="cin">CIN / Identifiant</label>
+                <div class="input-icon-group">
+                    <i class="fas fa-address-card"></i>
+                    <input type="text" id="cin" name="cin" placeholder="Exemple: AB123456" maxlength="20">
+                </div>
+            </div>
+            
+            <!-- Adresse -->
+            <div class="input-group">
+                <label for="adresse">Adresse</label>
+                <textarea id="adresse" name="adresse" rows="3" placeholder="Votre adresse complète"></textarea>
+            </div>
+            
+            <!-- Téléphone -->
+            <div class="input-group">
+                <label for="telephone">Téléphone</label>
+                <div class="input-icon-group">
+                    <i class="fas fa-phone-alt"></i>
+                    <input type="tel" id="telephone" name="telephone" placeholder="Exemple: +212612345678" maxlength="20">
+                </div>
+            </div>
+            
+            <!-- Email -->
+            <div class="input-group">
+                <label for="email">Adresse Email <span style="color: red;">*</span></label>
+                <div class="input-icon-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" name="email" required placeholder="example@watiqa.ma" maxlength="100">
+                </div>
+                <span class="error-message" id="emailError"></span>
+            </div>
+            
+            <!-- Mot de passe -->
+            <div class="input-group">
+                <label for="password">Mot de Passe <span style="color: red;">*</span></label>
+                <div class="input-icon-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" name="password" required placeholder="Minimum 8 caractères" minlength="8">
+                </div>
+                <span class="error-message" id="passwordError"></span>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span class="btn-text">S'INSCRIRE</span>
+                <div class="loader"></div>
+            </button>
+        </form>
+
+        <p class="form-footer-link">
+            Vous avez déjà un compte ? <a href="{% url 'login' %}">Se connecter</a>
+        </p>
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 WATIQA — Tous droits réservés
+</footer>
+
+<script>
+// ===================================
+// FONCTION SHOWSALERT (BUG FIX #1)
+// ===================================
+function showAlert(message, type = 'error') {
+    const alertBox = document.getElementById('alertBox');
+    if (!alertBox) return;
+    
+    alertBox.textContent = message;
+    alertBox.className = `alert alert-${type} show`;
+    
+    setTimeout(() => {
+        alertBox.classList.remove('show');
+    }, 5000);
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===================================
+// VALIDATION DU FORMULAIRE (BUG FIX #2)
+// ===================================
+function validateForm() {
+    let isValid = true;
+    
+    // Validation du nom
+    const nom = document.getElementById('nom');
+    const nomError = document.getElementById('nomError');
+    if (!nom || nom.value.trim() === '') {
+        nom.classList.add('error');
+        nomError.textContent = 'Le nom est obligatoire';
+        nomError.classList.add('show');
+        isValid = false;
+    } else {
+        nom.classList.remove('error');
+        nomError.classList.remove('show');
+    }
+    
+    // Validation de l'email
+    const email = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email.value)) {
+        email.classList.add('error');
+        emailError.textContent = 'Adresse email invalide';
+        emailError.classList.add('show');
+        isValid = false;
+    } else {
+        email.classList.remove('error');
+        emailError.classList.remove('show');
+    }
+    
+    // Validation du mot de passe
+    const password = document.getElementById('password');
+    const passwordError = document.getElementById('passwordError');
+    if (!password || password.value.length < 8) {
+        password.classList.add('error');
+        passwordError.textContent = 'Le mot de passe doit contenir au moins 8 caractères';
+        passwordError.classList.add('show');
+        isValid = false;
+    } else {
+        password.classList.remove('error');
+        passwordError.classList.remove('show');
+    }
+    
+    return isValid;
+}
+
+// ===================================
+// GESTION DE L'IMAGE (BUG FIX #3)
+// ===================================
+const imageInput = document.getElementById('image');
+const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+const defaultIcon = document.getElementById('defaultIcon');
+const fileNameDisplay = document.getElementById('fileName');
+
+if (imageInput && imagePreviewContainer && fileNameDisplay) {
+    imageInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        
+        // Nettoyer l'ancien contenu
+        imagePreviewContainer.innerHTML = '';
+
+        if (file) {
+            // Validation de la taille (max 5MB)
+            const maxSize = 5 * 1024 * 1024;
+            if (file.size > maxSize) {
+                showAlert('La taille de l\'image ne doit pas dépasser 5 MB', 'error');
+                imageInput.value = '';
+                imagePreviewContainer.appendChild(defaultIcon.cloneNode(true));
+                fileNameDisplay.textContent = 'Aucun fichier sélectionné';
+                return;
+            }
+
+            // Validation du type
+            const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                showAlert('Format d\'image non valide. Utilisez JPG, PNG ou WEBP', 'error');
+                imageInput.value = '';
+                imagePreviewContainer.appendChild(defaultIcon.cloneNode(true));
+                fileNameDisplay.textContent = 'Aucun fichier sélectionné';
+                return;
+            }
+
+            // Afficher l'aperçu
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = "Aperçu de l'image de profil";
+                imagePreviewContainer.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+            fileNameDisplay.textContent = file.name;
+        } else {
+            imagePreviewContainer.appendChild(defaultIcon.cloneNode(true));
+            fileNameDisplay.textContent = 'Aucun fichier sélectionné';
+        }
+    });
+}
+
+// ===================================
+// SOUMISSION DU FORMULAIRE (BUG FIX #4)
+// ===================================
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("signupForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        // Validation avant envoi
+        if (!validateForm()) {
+            showAlert('Veuillez corriger les erreurs dans le formulaire', 'error');
+            return;
+        }
+
+        const submitBtn = form.querySelector('.submit-btn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+        }
+
+        try {
+            // Convertir l'image en Base64
+            const imageInput = document.getElementById("image");
+            let imageBase64 = null;
+
+            if (imageInput && imageInput.files.length > 0) {
+                const imageFile = imageInput.files[0];
+                imageBase64 = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(imageFile);
+                });
+            }
+
+            // Préparer les données JSON-RPC
+            const data = {
+                jsonrpc: "2.0",
+                method: "signup_user",
+                params: {
+                    nom: document.getElementById("nom").value.trim(),
+                    prenom: document.getElementById("prenom").value.trim() || null,
+                    cin: document.getElementById("cin").value.trim() || null,
+                    adresse: document.getElementById("adresse").value.trim() || null,
+                    telephone: document.getElementById("telephone").value.trim() || null,
+                    email: document.getElementById("email").value.trim(),
+                    password: document.getElementById("password").value,
+                    image: imageBase64
+                },
+                id: Date.now()
+            };
+
+            // Appel au serveur
+            const response = await fetch("http://127.0.0.1:8001/rpc", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            console.log("Réponse serveur:", result);
+
+            // Gestion de la réponse (BUG FIX #5)
+            if (result.result && result.result.success) {
+                showAlert(result.result.message || 'Inscription réussie !', 'success');
+                setTimeout(() => {
+                    window.location.href = "{% url 'login' %}";
+                }, 2000);
+            } else if (result.error) {
+                showAlert(result.error.message || 'Erreur lors de l\'inscription', 'error');
+            } else {
+                showAlert('Réponse inattendue du serveur', 'error');
+            }
+
+        } catch (err) {
+            console.error('Erreur:', err);
+            showAlert('Erreur de connexion au serveur. Veuillez réessayer.', 'error');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+            }
+        }
+    });
+
+    // Nettoyage des erreurs en temps réel
+    ['nom', 'email', 'password'].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                const errorEl = document.getElementById(id + 'Error');
+                if (errorEl) errorEl.classList.remove('show');
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>

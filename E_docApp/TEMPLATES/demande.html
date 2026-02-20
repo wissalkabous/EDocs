@@ -1,0 +1,840 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Suivre ma Demande - WATIQA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* === VARIABLES === */
+        :root {
+            --color-primary-green: #27ae60;
+            --color-primary-dark: #1e8449;
+            --color-text: #111;
+            --color-link-hover: #d62828;
+            --color-card-bg: #ffffff;
+            --color-gray-light: #f8f9fa;
+            --color-gray-medium: #e9ecef;
+            --color-border: #dee2e6;
+            --color-success: #28a745;
+            --color-warning: #ffc107;
+            --color-danger: #dc3545;
+            --color-info: #17a2b8;
+        }
+
+        body { 
+            margin: 0; 
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--color-text);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+
+        header { 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center; 
+            padding: 10px 40px; 
+            background-color: #fff;
+            position: relative; 
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .header-green-bar {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--color-primary-green) 0%, #2ecc71 100%);
+        }
+
+        .header-right { display: flex; align-items: center; }
+
+        .logo-watiqa img { height: 40px; }
+        .logo-royaume img { height: 50px; }
+        
+        .lang-button { 
+            background-color: #f0f0f0;
+            color: var(--color-text); 
+            padding: 8px 15px; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            margin-left: 25px; 
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .lang-button:hover {
+            background-color: var(--color-primary-green);
+            color: white;
+            border-color: var(--color-primary-green);
+        }
+
+        nav { 
+            flex-grow: 1; 
+            display: flex;
+            justify-content: center; 
+            padding: 0 50px; 
+        }
+
+        .nav-item {
+            position: relative; 
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        .nav-item > a { 
+            color: var(--color-text);
+            font-size: 15px; 
+            padding: 5px 0; 
+            position: relative; 
+            display: block; 
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item > a:hover, 
+        .nav-item > a.active { 
+            color: var(--color-link-hover);
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        .dropdown-menu {
+            display: none; 
+            position: absolute; 
+            top: 100%; 
+            left: 0;
+            min-width: 200px; 
+            background-color: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 20; 
+            padding: 10px 0; 
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .dropdown-menu a {
+            color: #111; 
+            padding: 12px 20px; 
+            display: block; 
+            text-align: left;
+            font-size: 14px; 
+            transition: all 0.2s;
+            border-bottom: none !important;
+        }
+
+        .dropdown-menu a:hover { 
+            background-color: var(--color-gray-light);
+            color: var(--color-primary-green);
+            padding-left: 25px;
+        }
+
+        .nav-item:hover .dropdown-menu { display: block; }
+
+        .page-hero {
+            text-align: center;
+            margin: 40px 0 30px 0;
+            padding: 0 20px;
+        }
+
+        .page-hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--color-text);
+            background: linear-gradient(135deg, var(--color-primary-green) 0%, #2ecc71 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero p {
+            font-size: 18px;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .table-container {
+            max-width: 1400px;
+            margin: 0 auto 40px auto;
+            padding: 40px;
+            background-color: var(--color-card-bg);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--color-gray-medium);
+        }
+
+        .table-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .table-header h2 i {
+            color: var(--color-primary-green);
+            font-size: 32px;
+        }
+
+        .table-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-badge.total {
+            background: linear-gradient(135deg, var(--color-info) 0%, #1e88c7 100%);
+            color: white;
+        }
+
+        .requests-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .requests-table thead {
+            background: linear-gradient(135deg, var(--color-primary-green) 0%, #2ecc71 100%);
+        }
+
+        .requests-table thead th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: white;
+            border: none;
+        }
+
+        .requests-table tbody tr {
+            background-color: white;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--color-gray-medium);
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .requests-table tbody tr:hover {
+            background-color: var(--color-gray-light);
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .requests-table tbody td {
+            padding: 18px 20px;
+            font-size: 15px;
+            color: #495057;
+            vertical-align: middle;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: var(--color-gray-medium);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        footer { 
+            margin-top: auto;
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            color: #555;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 13px;
+            width: 100%;
+            border-top: 1px solid var(--color-border);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Styles pour les éléments dynamiques du tableau */
+        .request-number, .client-name, .date-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .request-number i, .client-name i, .date-field i {
+            color: var(--color-primary-green);
+            font-size: 16px;
+        }
+
+        .document-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background-color: var(--color-gray-light);
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--color-text);
+        }
+
+        .document-type i {
+            font-size: 16px;
+            color: var(--color-primary-green);
+        }
+
+        /* Statut badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.en_cours {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status-badge.en_cours i {
+            color: #ffc107;
+        }
+
+        .status-badge.approuve {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-badge.approuve i {
+            color: var(--color-success);
+        }
+
+        .status-badge.rejete {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-badge.rejete i {
+            color: var(--color-danger);
+        }
+
+        /* Boutons d'action */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+        }
+
+        .btn-delete i {
+            font-size: 14px;
+        }
+
+        .btn-delete:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-delete:disabled:hover {
+            transform: none;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Loading spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--color-gray-medium);
+            border-top: 4px solid var(--color-primary-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 40px auto;
+        }
+
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-danger);
+            margin: 20px 0;
+            display: none;
+        }
+
+        .error-message i {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .table-container { padding: 20px; overflow-x: auto; }
+            .requests-table { min-width: 900px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo-watiqa">
+            <img src="{% static 'logo/logo-watiqa.png' %}" alt="WATIQA Logo">
+        </a>
+        
+        <nav>
+            <div class="nav-item"><a href="{% url 'home' %}">Accueil</a></div>
+            <div class="nav-item">
+                <a href="#">documents civils</a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'acte_naissance' %}">Acte de naissance</a>
+                    <a href="{% url 'acte_mariage' %}">Acte de mariage</a>
+                </div>
+            </div>
+            <div class="nav-item"><a href="{% url 'profile' %}">Profile</a></div>
+            <div class="nav-item">
+                <a href="#">documents de voyage</a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'passeport' %}">Passeport</a>
+                    <a href="{% url 'visa' %}">Visa Maroc</a>
+                </div>
+            </div>
+            <div class="nav-item"><a href="{% url 'demande' %}" class="active">Suivre ma demande</a></div>
+            <div class="nav-item"><a href="{% url 'propos' %}">À propos</a></div>
+            <div class="nav-item"><a href="#">F.A.Q</a></div>
+        </nav>
+        
+        <div class="header-right">
+            <a href="#" class="lang-button">النسخة العربية</a>
+            <a href="#" class="logo-royaume">
+                <img src="{% static 'logo/logo-royaume2.png' %}" alt="Royaume du Maroc Logo">
+            </a>
+        </div>
+    </header>
+
+    <div class="header-green-bar"></div>
+
+    <div class="page-hero">
+        <h1><i class="fas fa-tasks"></i> Suivre mes Demandes</h1>
+        <p>Consultez l'état d'avancement de vos demandes de documents</p>
+    </div>
+
+    <div class="table-container">
+        <div class="table-header">
+            <h2><i class="fas fa-list-alt"></i> Mes Demandes en Cours</h2>
+            <div class="table-stats">
+                <div class="stat-badge total">
+                    <i class="fas fa-file-alt"></i>
+                    <span id="total-requests">0 Demande</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-container" class="error-message">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="error-text"></span>
+        </div>
+
+        <div id="loading-container" style="text-align: center; display: none;">
+            <div class="loading-spinner"></div>
+            <p>Chargement de vos demandes...</p>
+        </div>
+
+        <table class="requests-table">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-hashtag"></i> N° Demande</th>
+                    <th><i class="fas fa-user"></i> Nom du Client</th>
+                    <th><i class="fas fa-file-invoice"></i> Type de Document</th>
+                    <th><i class="fas fa-calendar"></i> Date de Demande</th>
+                    <th><i class="fas fa-info-circle"></i> Statut</th>
+                    <th><i class="fas fa-cog"></i> Action</th>
+                </tr>
+            </thead>
+            <tbody id="requests-tbody">
+                <!-- Les demandes seront ajoutées dynamiquement -->
+            </tbody>
+        </table>
+
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <i class="fas fa-inbox"></i>
+            <h3>Aucune demande trouvée</h3>
+            <p>Vous n'avez pas encore soumis de demandes</p>
+        </div>
+    </div>
+
+    <footer>&copy; 2025 WATIQA — Tous droits réservés</footer>
+
+    <script>
+        // ✅ FONCTION DE SUPPRESSION AVEC APPEL API
+        async function deleteRequest(button, requestId) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer la demande ' + requestId + ' ?')) {
+                return;
+            }
+            
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                showError("Vous devez être connecté pour supprimer une demande");
+                return;
+            }
+            
+            // Désactiver le bouton pendant la suppression
+            const originalText = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Suppression...';
+            
+            try {
+                console.log("🗑️ Suppression de la demande:", requestId);
+                
+                const response = await fetch('http://127.0.0.1:8001/rpc', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        jsonrpc: "2.0",
+                        method: "delete_request",
+                        params: {
+                            id_demande: requestId
+                        },
+                        id: Date.now()
+                    })
+                });
+                
+                console.log("📥 Réponse reçue - Status:", response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log("📋 Données reçues:", data);
+                
+                // Vérifier les erreurs
+                if (data.error) {
+                    console.error("❌ Erreur:", data.error);
+                    showError(data.error.message || "Erreur lors de la suppression");
+                    button.disabled = false;
+                    button.innerHTML = originalText;
+                    return;
+                }
+                
+                // Succès : supprimer la ligne avec animation
+                console.log("✅ Demande supprimée avec succès");
+                const row = button.closest('tr');
+                row.style.transition = 'all 0.3s ease';
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(-50px)';
+                
+                setTimeout(() => {
+                    row.remove();
+                    updateRequestCount();
+                    checkEmptyState();
+                }, 300);
+                
+            } catch (error) {
+                console.error("❌ Erreur lors de la suppression:", error);
+                showError("Erreur lors de la suppression de la demande");
+                button.disabled = false;
+                button.innerHTML = originalText;
+            }
+        }
+
+        // ✅ FONCTION DE MISE À JOUR DU COMPTEUR
+        function updateRequestCount() {
+            const tbody = document.getElementById('requests-tbody');
+            const count = tbody.querySelectorAll('tr').length;
+            document.getElementById('total-requests').textContent = count + ' Demande' + (count > 1 ? 's' : '');
+        }
+
+        // ✅ FONCTION DE VÉRIFICATION ÉTAT VIDE
+        function checkEmptyState() {
+            const tbody = document.getElementById('requests-tbody');
+            const emptyState = document.getElementById('empty-state');
+            const table = document.querySelector('.requests-table');
+            
+            if (tbody.querySelectorAll('tr').length === 0) {
+                table.style.display = 'none';
+                emptyState.style.display = 'block';
+            } else {
+                table.style.display = 'table';
+                emptyState.style.display = 'none';
+            }
+        }
+
+        // ✅ FONCTION D'AFFICHAGE DES ERREURS
+        function showError(message) {
+            const errorContainer = document.getElementById('error-container');
+            const errorText = document.getElementById('error-text');
+            
+            errorText.textContent = message;
+            errorContainer.style.display = 'block';
+            
+            setTimeout(() => {
+                errorContainer.style.display = 'none';
+            }, 5000);
+        }
+
+        // ✅ FONCTION DE CHARGEMENT
+        function showLoading(show) {
+            const loading = document.getElementById('loading-container');
+            const table = document.querySelector('.requests-table');
+            
+            if (show) {
+                loading.style.display = 'block';
+                table.style.display = 'none';
+            } else {
+                loading.style.display = 'none';
+            }
+        }
+
+        // ✅ FONCTION PRINCIPALE DE RÉCUPÉRATION DES DEMANDES
+        async function fetchUserRequests(token) {
+            console.log("🔍 Début de la récupération des demandes");
+            console.log("🔑 Token:", token ? "Présent (longueur: " + token.length + ")" : "Absent");
+            
+            if (!token) {
+                console.error("❌ Aucun token trouvé dans localStorage");
+                showError("Vous devez être connecté pour voir vos demandes");
+                checkEmptyState();
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                console.log("📤 Envoi de la requête à l'API...");
+                
+                const response = await fetch('http://127.0.0.1:8001/rpc', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        jsonrpc: "2.0",
+                        method: "get_user_requests",
+                        params: {},
+                        id: Date.now()
+                    })
+                });
+
+                console.log("📥 Réponse reçue - Status:", response.status);
+
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log("📋 Données reçues:", data);
+
+                // Gestion des erreurs RPC
+                if (data.error) {
+                    console.error("❌ Erreur RPC:", data.error);
+                    
+                    if (data.error.message && data.error.message.includes("expiré")) {
+                        showError("Votre session a expiré. Vous allez être redirigé...");
+                        localStorage.removeItem("token");
+                        setTimeout(() => {
+                            window.location.href = "/login/";
+                        }, 2000);
+                        return;
+                    }
+                    
+                    showError(data.error.message || "Une erreur est survenue");
+                    checkEmptyState();
+                    showLoading(false);
+                    return;
+                }
+
+                const demandes = data.result;
+                console.log("✅ Nombre de demandes trouvées:", demandes ? demandes.length : 0);
+
+                const tbody = document.getElementById("requests-tbody");
+                tbody.innerHTML = "";
+
+                if (!demandes || demandes.length === 0) {
+                    console.log("ℹ️ Aucune demande à afficher");
+                    checkEmptyState();
+                    showLoading(false);
+                    return;
+                }
+
+                // Affichage des demandes
+                demandes.forEach((d, index) => {
+                    console.log(`📄 Demande ${index + 1}:`, d);
+                    
+                    const statutClass = d.statut_class || d.statut.toLowerCase().replace(/\s+/g, "_");
+                    
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>
+                            <div class="request-number">
+                                <i class="fas fa-barcode"></i>
+                                ${d.id_demande}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="client-name">
+                                <i class="fas fa-user-circle"></i>
+                                ${d.nom_user} ${d.prenom_user}
+                            </div>
+                        </td>
+                        <td>
+                            <span class="document-type">
+                                <i class="fas ${d.document_icon}"></i>
+                                ${d.type_document}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="date-field">
+                                <i class="fas fa-calendar-day"></i>
+                                ${d.date_demande}
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge ${statutClass}">
+                                <i class="fas ${d.status_icon}"></i>
+                                ${d.statut}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-delete" onclick="deleteRequest(this, '${d.id_demande}')">
+                                    <i class="fas fa-trash-alt"></i> Supprimer
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                updateRequestCount();
+                checkEmptyState();
+                showLoading(false);
+                console.log("✅ Affichage des demandes terminé");
+
+            } catch (error) {
+                console.error("❌ Erreur complète:", error);
+                console.error("Stack trace:", error.stack);
+                showError("Erreur de connexion au serveur: " + error.message);
+                checkEmptyState();
+                showLoading(false);
+            }
+        }
+
+        // ✅ FONCTION DE DEBUG
+        function debugToken() {
+            const token = localStorage.getItem("token");
+            console.log("=== DEBUG TOKEN ===");
+            console.log("Token présent:", token ? "OUI" : "NON");
+            if (token) {
+                console.log("Longueur:", token.length);
+                console.log("Début:", token.substring(0, 50));
+            }
+            console.log("==================");
+        }
+
+        // ✅ INITIALISATION AU CHARGEMENT
+        document.addEventListener("DOMContentLoaded", function() {
+            console.log("🚀 Page chargée, vérification du token...");
+            
+            const token = localStorage.getItem("token");
+            
+            if (!token) {
+                console.warn("⚠️ Pas de token trouvé");
+                showError("Vous devez être connecté pour accéder à cette page");
+                checkEmptyState();
+            } else {
+                console.log("✅ Token trouvé, récupération des demandes...");
+                fetchUserRequests(token);
+            }
+        });
+    </script>
+
+</body>
+</html>

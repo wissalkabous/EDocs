@@ -1,0 +1,555 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demande d'Acte de Naissance - WATIQA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* === VARIABLES === */
+        :root {
+            --color-primary-green: #27ae60;
+            --color-primary-dark: #1e8449;
+            --color-text: #111;
+            --color-link-hover: #d62828;
+            --color-card-bg: #ffffff;
+            --color-gray-light: #f8f9fa;
+            --color-gray-medium: #e9ecef;
+            --color-border: #dee2e6;
+        }
+
+        /* === BODY === */
+        body { 
+            margin: 0; 
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--color-text);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+        
+        /* === HEADER / NAVBAR === */
+        header { 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center; 
+            padding: 10px 40px; 
+            background-color: #fff;
+            position: relative; 
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .header-green-bar {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--color-primary-green) 0%, #2ecc71 100%);
+        }
+
+        .header-right { display: flex; align-items: center; }
+
+        .logo-watiqa img { height: 40px; }
+        .logo-royaume img { height: 50px; }
+        
+        .lang-button { 
+            background-color: #f0f0f0;
+            color: var(--color-text); 
+            padding: 8px 15px; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            margin-left: 25px; 
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .lang-button:hover {
+            background-color: var(--color-primary-green);
+            color: white;
+            border-color: var(--color-primary-green);
+        }
+
+        nav { 
+            flex-grow: 1; 
+            display: flex;
+            justify-content: center; 
+            padding: 0 50px; 
+        }
+
+        .nav-item {
+            position: relative; 
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        .nav-item > a { 
+            color: var(--color-text);
+            font-size: 15px; 
+            padding: 5px 0; 
+            position: relative; 
+            display: block; 
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item > a:hover, 
+        .nav-item > a.active { 
+            color: var(--color-link-hover);
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        .dropdown-menu {
+            display: none; 
+            position: absolute; 
+            top: 100%; 
+            left: 0;
+            min-width: 200px; 
+            background-color: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 20; 
+            padding: 10px 0; 
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .dropdown-menu a {
+            color: #111; 
+            padding: 12px 20px; 
+            display: block; 
+            text-align: left;
+            font-size: 14px; 
+            transition: all 0.2s;
+            border-bottom: none !important;
+        }
+
+        .dropdown-menu a:hover { 
+            background-color: var(--color-gray-light);
+            color: var(--color-primary-green);
+            padding-left: 25px;
+        }
+
+        .nav-item:hover .dropdown-menu { display: block; }
+
+        /* === PAGE HERO === */
+        .page-hero {
+            text-align: center;
+            margin: 40px 0 30px 0;
+            padding: 0 20px;
+        }
+
+        .page-hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--color-text);
+            background: linear-gradient(135deg, var(--color-primary-green) 0%, #2ecc71 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero p {
+            font-size: 18px;
+            color: #555;
+            font-weight: 400;
+        }
+
+        /* === FORM CONTAINER === */
+        .form-container {
+            max-width: 950px;
+            margin: 0 auto 40px auto;
+            padding: 40px;
+            background-color: var(--color-card-bg);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            width: 800px;
+        }
+
+        .form-container:hover {
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .form-container h2 {
+            font-size: 24px;
+            color: var(--color-link-hover);
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--color-gray-medium);
+            padding-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-container h2 i {
+            font-size: 28px;
+        }
+
+        /* === FORM ROWS === */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 45%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-group label i {
+            color: var(--color-primary-green);
+            font-size: 16px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group select {
+            padding: 12px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: var(--color-gray-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--color-link-hover);
+            box-shadow: 0 0 0 4px rgba(214, 40, 40, 0.1);
+            outline: none;
+            background-color: white;
+        }
+
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+        /* === SUBMIT BUTTON === */
+        .form-submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 35px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .form-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-submit-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .form-submit-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* === FOOTER === */
+        footer { 
+            margin-top: auto;
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            color: #555;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 13px;
+            width: 100%;
+            border-top: 1px solid var(--color-border);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 20px;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .form-group {
+                flex: 1 1 100%;
+            }
+
+            .page-hero h1 {
+                font-size: 28px;
+            }
+
+            .page-hero p {
+                font-size: 16px;
+            }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo-watiqa">
+            <img src="{% static 'logo/logo-watiqa.png' %}" alt="WATIQA Logo">
+        </a>
+        
+        <nav>
+            <div class="nav-item">
+                <a href="{% url 'home' %}">Accueil</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="#" class="active">documents civils</a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'acte_naissance' %}">Acte de naissance</a>
+                    <a href="{% url 'acte_mariage' %}">Acte de mariage</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'profile' %}">Profile</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="#">documents de voyage</a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'passeport' %}">Passeport</a>
+                    <a href="{% url 'visa' %}">Visa Maroc</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'demande' %}">Suivre ma demande</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="{% url 'propos' %}">À propos</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="#">F.A.Q</a>
+            </div>
+        </nav>
+        
+        <div class="header-right">
+            <a href="#" class="lang-button">النسخة العربية</a>
+            <a href="#" class="logo-royaume">
+                <img src="{% static 'logo/logo-royaume2.png' %}" alt="Royaume du Maroc Logo">
+            </a>
+        </div>
+    </header>
+
+    <div class="header-green-bar"></div>
+
+    <section class="page-hero">
+        <h1><i class="fas fa-file-certificate"></i> Demande d'Acte de Naissance en Ligne</h1>
+        <p>Veuillez remplir le formulaire ci-dessous avec les informations exactes.</p>
+    </section>
+
+    <div class="form-container">
+        <h2><i class="fas fa-user-circle"></i> Informations sur le demandeur</h2>
+
+        <form id="demandeForm">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nom"><i class="fas fa-user"></i> Nom</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="prenom"><i class="fas fa-user"></i> Prénom</label>
+                    <input type="text" id="prenom" name="prenom" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date_naissance"><i class="fas fa-calendar-alt"></i> Date de Naissance</label>
+                    <input type="date" id="date_naissance" name="date_naissance" required>
+                </div>
+                <div class="form-group">
+                    <label for="lieu_naissance"><i class="fas fa-map-marker-alt"></i> Lieu de Naissance</label>
+                    <input type="text" id="lieu_naissance" name="lieu_naissance" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                 <div class="form-group">
+                    <label for="nationalite"><i class="fas fa-flag"></i> Nationalité</label>
+                    <select id="nationalite" name="nationalite" required>
+                        <option value="">Sélectionnez une nationalité</option>
+                        <option value="MAR">Marocaine</option>
+                        <option value="FR">Française</option>
+                        <option value="CAN">Canadienne</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sexe"><i class="fas fa-venus-mars"></i> Sexe</label>
+                    <select id="sexe" name="sexe" required>
+                        <option value="">Sélectionnez le sexe</option>
+                        <option value="M">Masculin</option>
+                        <option value="F">Féminin</option>
+                    </select>
+                </div>
+            </div>
+            
+            <h2><i class="fas fa-users"></i> Informations des parents</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nom_pere"><i class="fas fa-male"></i> Nom du Père</label>
+                    <input type="text" id="nom_pere" name="nom_pere" required>
+                </div>
+                <div class="form-group">
+                    <label for="prenom_pere"><i class="fas fa-male"></i> Prénom du Père</label>
+                    <input type="text" id="prenom_pere" name="prenom_pere" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nom_mere"><i class="fas fa-female"></i> Nom de la Mère</label>
+                    <input type="text" id="nom_mere" name="nom_mere" required>
+                </div>
+                <div class="form-group">
+                    <label for="prenom_mere"><i class="fas fa-female"></i> Prénom de la Mère</label>
+                    <input type="text" id="prenom_mere" name="prenom_mere" required>
+                </div>
+            </div>
+
+            <button type="submit" class="form-submit-btn">
+                Soumettre la Demande <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2025 WATIQA — Tous droits réservés
+    </footer>
+
+<script>
+document.getElementById('demandeForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        alert("Vous devez vous connecter avant d'envoyer une demande.");
+        return;
+    }
+
+    const email = prompt("Veuillez entrer votre email pour recevoir le PDF:");
+    if (!email) {
+        alert("L'email est requis pour recevoir le PDF !");
+        return;
+    }
+
+    const formData = new FormData(this);
+    const params = {};
+    formData.forEach((value, key) => {
+        if (key !== "csrfmiddlewaretoken") {
+            params[key] = value;
+        }
+    });
+    params["email"] = email;
+
+    const rpcRequest = {
+        jsonrpc: "2.0",
+        method: "submit_demande",
+        params: params,
+        id: new Date().getTime()
+    };
+
+    try {
+        const response = await fetch('http://127.0.0.1:8001/rpc', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify(rpcRequest)
+        });
+
+        if (!response.ok) {
+            throw new Error("Erreur lors de l'envoi de la demande !");
+        }
+
+        const result = await response.json();
+
+        if(result.error) {
+            alert("Erreur : " + result.error.message);
+        } else {
+            alert(result.result.message);
+            this.reset();
+        }
+    } catch (error) {
+        console.error(error);
+        alert("Une erreur est survenue. Veuillez réessayer plus tard.");
+    }
+});
+</script>
+</body>
+</html>

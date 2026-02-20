@@ -1,0 +1,855 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile Utilisateur - WATIQA</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* === COULEURS === */
+        :root {
+            --color-primary-green: #27ae60;
+            --color-primary-dark: #1e8449;
+            --color-text: #111;
+            --color-link-hover: #d62828;
+            --color-card-bg: #ffffff;
+            --color-gray-light: #f8f9fa;
+            --color-gray-medium: #e9ecef;
+            --color-border: #dee2e6;
+        }
+
+        /* === BODY === */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* === HEADER / NAVBAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background-color: #fff;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-green-bar {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--color-primary-green) 0%, #2ecc71 100%);
+        }
+        
+        .logo-watiqa img { height: 40px; }
+        .logo-royaume img { height: 50px; }
+
+        .lang-button { 
+            background-color: #f0f0f0; 
+            color: var(--color-text); 
+            padding: 8px 15px; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            margin-left: 25px; 
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .lang-button:hover {
+            background-color: var(--color-primary-green);
+            color: white;
+            border-color: var(--color-primary-green);
+        }
+
+        .header-right { display: flex; align-items: center; }
+
+        nav {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            padding: 0 50px;
+        }
+
+        .nav-item {
+            position: relative; 
+            margin: 0 10px; 
+            display: inline-block;
+        }
+
+        .nav-item > a {
+            color: var(--color-text);
+            font-size: 15px;
+            padding: 5px 0;
+            font-weight: 500;
+            text-transform: uppercase;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item > a.active {
+            color: var(--color-link-hover);
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        .nav-item > a:hover {
+            color: var(--color-link-hover);
+            border-bottom: 2px solid var(--color-link-hover);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background-color: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 20;
+            padding: 10px 0;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .dropdown-menu a {
+            color: #111;
+            padding: 12px 20px;
+            display: block;
+            text-align: left;
+            font-size: 14px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--color-gray-light);
+            color: var(--color-primary-green);
+            padding-left: 25px;
+        }
+
+        .nav-item:hover .dropdown-menu { display: block; }
+        
+        /* === PROFILE CONTAINER === */
+        .profile-container {
+            margin: 40px auto;
+            width: 90%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            padding-bottom: 40px;
+        }
+
+        /* === LEFT SIDEBAR === */
+        .profile-sidebar {
+            background: var(--color-card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .profile-image-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--color-primary-green);
+            background: linear-gradient(135deg, var(--color-gray-light) 0%, var(--color-gray-medium) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .profile-image-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(39, 174, 96, 0.3);
+        }
+
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-user-info {
+            text-align: center;
+            width: 100%;
+        }
+
+        .profile-user-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 22px;
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        .profile-user-info p {
+            margin: 0;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .profile-image-upload-btn {
+            background: linear-gradient(135deg, var(--color-primary-green) 0%, #2ecc71 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .profile-image-upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .profile-image-upload-btn:active {
+            transform: translateY(0);
+        }
+
+        .upload-info {
+            font-size: 12px;
+            color: #6c757d;
+            text-align: center;
+            padding: 10px;
+            background: var(--color-gray-light);
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .hidden-file-input { display: none; }
+
+        /* === MAIN CONTENT === */
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .profile-card {
+            background: var(--color-card-bg);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .profile-card:hover {
+            box-shadow: 0 8px 35px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--color-gray-medium);
+        }
+
+        .card-header i {
+            font-size: 24px;
+            color: var(--color-primary-green);
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .card-header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        /* === FORM STYLES === */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .form-group label i {
+            margin-right: 6px;
+            color: var(--color-primary-green);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: var(--color-gray-light);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-primary-green);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(39, 174, 96, 0.1);
+        }
+
+        .form-group input:read-only {
+            background-color: var(--color-gray-medium);
+            cursor: not-allowed;
+            color: #6c757d;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            padding-top: 10px;
+        }
+
+        .submit-btn {
+            padding: 13px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .submit-btn.primary {
+            background: linear-gradient(135deg, var(--color-primary-green) 0%, #2ecc71 100%);
+            color: white;
+        }
+
+        .submit-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        .submit-btn.secondary {
+            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            color: white;
+        }
+
+        .submit-btn.secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* === ALERTS === */
+        .alert-message {
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-message i {
+            font-size: 18px;
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            color: #555;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 13px;
+            width: 100%;
+            border-top: 1px solid var(--color-border);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                max-width: 700px;
+            }
+
+            .profile-sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 20px;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .profile-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo-watiqa">
+        <img src="{% static 'logo/logo-watiqa.png' %}" alt="WATIQA Logo">
+    </a>
+
+    <nav>
+        <div class="nav-item">
+            <a href="{% url 'home' %}">Accueil</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="#">Documents civils</a>
+            <div class="dropdown-menu">
+                <a href="{% url 'acte_naissance' %}">Acte de naissance</a>
+                <a href="{% url 'acte_mariage' %}">Acte de mariage</a>
+            </div>
+        </div>
+
+        <div class="nav-item">
+            <a href="{% url 'profile' %}" class="active">Profile</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="#">Documents de voyage</a>
+            <div class="dropdown-menu">
+                <a href="{% url 'passeport' %}">Passeport</a>
+                <a href="{% url 'visa' %}">Visa Maroc</a>
+            </div>
+        </div>
+
+        <div class="nav-item">
+                <a href="{% url 'demande' %}">Suivre ma demande</a>
+            </div>
+
+        <div class="nav-item">
+            <a href="{% url 'propos' %}">À propos</a>
+        </div>
+
+        <div class="nav-item">
+            <a href="#">F.A.Q</a>
+        </div>
+    </nav>
+
+    <div class="header-right">
+        <a href="#" class="lang-button">النسخة العربية</a>
+        <a href="#" class="logo-royaume">
+            <img src="{% static 'logo/logo-royaume2.png' %}" alt="Royaume du Maroc Logo">
+        </a>
+    </div>
+</header>
+
+<div class="header-green-bar"></div>
+
+<div class="profile-container">
+    
+    <!-- SIDEBAR -->
+    <div class="profile-sidebar">
+        <div class="profile-image-container">
+            <img id="profile-picture" src="" alt="Photo de profil">
+        </div>
+
+        <div class="profile-user-info">
+            <h3>{{ user.first_name }} {{ user.last_name }}</h3>
+            <p>@{{ user.username }}</p>
+        </div>
+
+        <form id="image-upload-form" method="POST" enctype="multipart/form-data" action="#" style="width: 100%;">
+            
+            <input type="file" id="image-input" name="profile_image" accept="image/*" class="hidden-file-input">
+            <button type="button" class="profile-image-upload-btn" onclick="document.getElementById('image-input').click();">
+                <i class="fas fa-camera"></i> Changer la photo
+            </button>
+        </form>
+
+        <div class="upload-info">
+            <i class="fas fa-info-circle"></i> Format: JPG, PNG<br>Taille max: 2MB
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="profile-main">
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-message {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                    <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- INFORMATIONS PERSONNELLES -->
+        <div class="profile-card">
+            <div class="card-header">
+                <i class="fas fa-user-circle"></i>
+                <div>
+                    <h2>Informations Personnelles</h2>
+                    <p>Gérez les informations de votre compte</p>
+                </div>
+            </div>
+
+            <form method="POST" action="#">
+                
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">
+                            <i class="fas fa-user"></i> Prénom
+                        </label>
+                        <input type="text" id="id_prenom" name="nom" value="{{ user.first_name|default:'' }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_last_name">
+                            <i class="fas fa-user"></i> Nom de famille
+                        </label>
+                        <input type="text" id="id_nom" name="prenom" value="{{ user.last_name|default:'' }}" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_email">
+                            <i class="fas fa-envelope"></i> Adresse Email
+                        </label>
+                        <input type="email" id="id_email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_phone">
+                            <i class="fas fa-phone"></i> Téléphone
+                        </label>
+                        <input type="text" id="id_phone" name="telephone" >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_phone">
+                            <i class="fas fa-phone"></i> Carte Nationale(CIN)
+                        </label>
+                        <input type="text" id="id_cin" name="cin" >
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="id_username">
+                        <i class="fas fa-id-badge"></i> Adresse
+                    </label>
+                    <input type="text" id="id_adresse" name="adresse" >
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn primary">
+                        <i class="fas fa-save"></i> Enregistrer les modifications
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SÉCURITÉ -->
+        <div class="profile-card">
+            <div class="card-header">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <h2>Sécurité du Compte</h2>
+                    <p>Modifiez votre mot de passe</p>
+                </div>
+            </div>
+
+            <form id="change-password-form">
+                
+                
+                <div class="form-group">
+                    <label for="id_old_password">
+                        <i class="fas fa-lock"></i> Ancien mot de passe
+                    </label>
+                    <input type="password" id="id_old_password" name="old_password" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_new_password1">
+                            <i class="fas fa-key"></i> Nouveau mot de passe
+                        </label>
+                        <input type="password" id="id_new_password1" name="new_password1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_new_password2">
+                            <i class="fas fa-key"></i> Confirmer le mot de passe
+                        </label>
+                        <input type="password" id="id_new_password2" name="new_password2" required>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn secondary">
+                        <i class="fas fa-key"></i> Changer le mot de passe
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+async function loadProfile() {
+    console.log("Token stocké :", localStorage.getItem("token"));
+    const res = await fetch("http://127.0.0.1:8001/rpc", {
+        method: "POST",
+        headers: {
+           "Content-Type": "application/json",
+            "Authorization": "Bearer " + localStorage.getItem("token")
+        },
+        body: JSON.stringify({
+         method: "get_user_profile",
+         params: { id_user: localStorage.getItem("id_user") },
+         id: Date.now()
+        })
+    });
+
+    const data = await res.json();
+
+    if (data.error) {
+        alert(data.error.message);
+        
+        return;
+    }
+
+    const u = data.result;
+
+    document.getElementById("id_nom").value = u.nom ?? "";
+    document.getElementById("id_prenom").value = u.prenom ?? "";
+    document.getElementById("id_email").value = u.email ?? "";
+    document.getElementById("id_phone").value = u.telephone ?? "";
+    document.getElementById("id_adresse").value = u.adresse ?? "";
+    document.getElementById("id_cin").value = u.cin ?? "";
+
+    if (u.profile_image){
+    // chemin complet pour le navigateur
+    document.getElementById("profile-picture").src = '/static/' + u.profile_image;
+} else {
+    document.getElementById("profile-picture").src = "";
+}
+
+}
+
+loadProfile();
+document.getElementById("change-password-form")
+    .addEventListener("submit", async function (e) {
+
+    e.preventDefault(); // ⛔ empêche le refresh
+
+    const oldPassword = document.getElementById("id_old_password").value;
+    const newPassword1 = document.getElementById("id_new_password1").value;
+    const newPassword2 = document.getElementById("id_new_password2").value;
+
+    // 🔎 Vérification simple côté client
+    if (!oldPassword || !newPassword1 || !newPassword2) {
+        alert("Tous les champs sont obligatoires");
+        return;
+    }
+
+    try {
+        const res = await fetch("http://127.0.0.1:8001/rpc", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            },
+            body: JSON.stringify({
+                method: "change_password",
+                params: {
+                    old_password: oldPassword,
+                    new_password1: newPassword1,
+                    new_password2: newPassword2
+                },
+                id: Date.now()
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+            alert(data.error.message);
+            return;
+        }
+
+        // ✅ Succès
+        alert(data.result.message);
+
+        // 🧹 Nettoyer les champs
+        document.getElementById("id_old_password").value = "";
+        document.getElementById("id_new_password1").value = "";
+        document.getElementById("id_new_password2").value = "";
+
+    } catch (err) {
+        console.error(err);
+        alert("Erreur de connexion au serveur");
+    }
+});
+//pour la modification du photo 
+document.getElementById('image-input').addEventListener('change', async function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    // Vérifier l'extension
+    const allowedExtensions = ['jpg', 'jpeg', 'png'];
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!allowedExtensions.includes(ext)) {
+        alert("Seules les extensions JPG, JPEG, PNG sont autorisées !");
+        return;
+    }
+
+    // Vérifier la taille max 2MB
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Le fichier est trop volumineux (max 2MB) !");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async function(e) {
+        let base64String = e.target.result.split(',')[1]; // supprimer "data:image/xxx;base64,"
+
+        // Encodage safe pour JSON
+        base64String = btoa(atob(base64String));
+
+        const res = await fetch("http://127.0.0.1:8001/rpc", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            },
+            body: JSON.stringify({
+                method: "update_profile_image",
+                params: {
+                    image_base64: base64String,
+                    filename: file.name
+                },
+                id: Date.now()
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+            alert("Erreur : " + data.error.message);
+            return;
+        }
+
+        // Mettre à jour l'image affichée
+        document.getElementById("profile-picture").src = '/static/' + data.result.image_path + '?t=' + Date.now();
+        alert("Photo mise à jour !");
+    };
+    reader.readAsDataURL(file);
+});
+
+
+
+</script>
+
+<footer>
+    &copy; 2025 WATIQA — Tous droits réservés
+</footer>
+
+</body>
+</html>
